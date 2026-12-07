@@ -50,4 +50,3 @@ FROM delivery_earnings;
 - This README — project story, in English for US employers
 
 ---
-*Nota para Javier (español): este es el Proyecto 1 de tu portafolio. Cuando terminemos Power BI en la Semana 5, este CSV es el que vas a conectar. No inventamos entregas ni millas — solo lo que tú reportaste.*
