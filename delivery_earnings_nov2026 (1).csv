@@ -1,0 +1,15 @@
+date,start_time_cst,end_time_cst,went_out,reported_amount_usd,amount_type,block,block_target_usd,notes
+2026-11-02,15:00,,yes,36,checkpoint_9pm,dinner,,First reported delivery number. Checkpoint only, not a day total.
+2026-11-03,16:05,21:30,yes,136,day_total,full_day,120,Closed $16 above retuned $120 target. Started 4:05 p.m.
+2026-11-06,17:11,,yes,73,dinner_block_17-21,dinner,85,$12 below $85 dinner target.
+2026-11-07,19:00,,yes,40,checkpoint_9pm,dinner,,$20/hour for 2 hours (7-9 p.m.).
+2026-11-08,13:27,21:30,yes,129,day_total,full_day,160,Closed $31 below $160 retuned target. About 8 hours, about $16/hour.
+2026-11-09,17:00,21:58,yes,47,dinner_block_17-21,dinner,75,Aborted at ~9:58 p.m. before 11 p.m. close. $28 below dinner target.
+2026-11-12,,,no,0,day_total,,,Did not go out. Planned 3-11 p.m. $138 day did not happen.
+2026-11-14,,,no,0,day_total,,,Did not go out ("no sali"). Saturday tiers did not happen.
+2026-11-18,15:00,,yes,76,dinner_block_17-21,dinner,80,$4 below $80 dinner target. Only dinner reported, no closing total.
+2026-11-19,17:00,,yes,,no_total_reported,,,120,Started 5 p.m. Reported "no fue bueno hoy". No dinner total or closing total reported.
+2026-11-20,,,no,0,day_total,,,Did not go out ("ayer no trabaje"). Third no-out day in stretch.
+2026-11-21,14:00,,yes,107,dinner_block_17-21,dinner,80,$27 above $80 dinner target. Best dinner of the stretch. No closing total reported.
+2026-11-22,15:24,21:21,yes,,no_total_reported,,,120,Ended ~9:21 p.m. ("retirada"). No dinner total or closing total reported.
+2026-11-23,,,no,0,day_total,,,Did not go out. At medical appointments.
