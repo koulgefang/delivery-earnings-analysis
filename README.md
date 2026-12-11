@@ -20,11 +20,29 @@
 2. **Page 2 — Dinner block (5–9 p.m.):** actual vs target by date, variance $
 3. **Page 3 — What kills a day:** start time vs earnings/hour, no-out rate, aborted/early-end days
 
-### DAX to practice
-- `Total Reported = SUM(earnings)`
-- `Dinner Variance = SUM(reported) - SUM(target)` for dinner blocks
-- `Days Out = COUNTROWS(FILTER(dates, went_out = "yes"))`
-- `Avg $ / Hour (closed days only) = DIVIDE([Total Reported], [Hours Worked])`
+### Semantic model & DAX measures (built in Power BI Desktop, Week 2)
+
+The model uses one fact table, `delivery_earnings_nov2026`, with an `amount_type` column that separates day totals, dinner blocks and 9 p.m. checkpoints — so no measure ever mixes them (a naive `SUM(reported_amount_usd)` = $644 double-counts checkpoints and dinners; every measure below filters by `amount_type` with `CALCULATE` or `FILTER`).
+
+| Measure | DAX (pattern) | Value on Nov 2–23 data |
+|---|---|---|
+| Closed Day Total | `CALCULATE(SUM(reported), amount_type = "day_total")` | $265 (Nov 3 $136 + Nov 8 $129) |
+| Dinner Reported | `CALCULATE(SUM(reported), amount_type = "dinner_block_17-21")` | $303 |
+| Dinner Target | `CALCULATE(SUM(target), amount_type = "dinner_block_17-21")` | $320 |
+| Dinner Variance | `[Dinner Reported] - [Dinner Target]` | −$17 |
+| Days Out | `COUNTROWS(FILTER(..., went_out = "yes"))` | 10 of 14 |
+| No-Out Rate | `DIVIDE(no-out rows, all rows)` | 28.6% |
+| Avg Closed Day | `DIVIDE([Closed Day Total], day_total rows with went_out = "yes")` | $132.50 |
+| Best Dinner | `MAXX(FILTER(..., amount_type = "dinner_block_17-21"), reported)` | $107 (Nov 21) |
+| Worst Dinner | `MINX(FILTER(..., amount_type = "dinner_block_17-21"), reported)` | $47 (Nov 9) |
+| Avg Dinner | `AVERAGEX(FILTER(..., amount_type = "dinner_block_17-21"), reported)` | $75.75 |
+| Dinner Hit Rate | `DIVIDE(dinners with cena_variance >= 0, all dinners with targets)` | 25% |
+
+**Filter-context lesson learned:** the first version of Avg Closed Day divided by all 6 `day_total` rows — including 4 no-out days recorded as $0 — giving $44.17. Adding the `went_out = "yes"` filter gives the honest $132.50 average per closed day worked. Same data, different filter context, different answer: that is the point of the measure.
+
+**Iterator lesson:** `MAXX`/`MINX`/`AVERAGEX` evaluate the expression row by row inside the filtered table — the same filter-context idea behind the Avg Closed Day correction, now applied per dinner instead of per day. Dinner Hit Rate reuses the `cena_variance` calculated column from Week 1, so the Power Query layer and the DAX layer work together.
+
+**What the measures say:** across the four dinners with targets, earnings ran $17 under target in total, and only 1 of 4 dinners met its target — the gap to a $150 day is not dinner effort, it is the unworked morning/lunch blocks on late-start days.
 
 ### SQL to practice
 ```sql
