@@ -44,6 +44,17 @@ The model uses one fact table, `delivery_earnings_nov2026`, with an `amount_type
 
 **What the measures say:** across the four dinners with targets, earnings ran $17 under target in total, and only 1 of 4 dinners met its target — the gap to a $150 day is not dinner effort, it is the unworked morning/lunch blocks on late-start days.
 
+### Time intelligence (Week 2, session 5)
+
+A marked date table, `DimDate` (`CALENDAR(DATE(2026, 11, 1), DATE(2026, 11, 30))`), is related to the fact table's `date` column — time intelligence functions need a continuous, marked date table, not the sparse dates that happen to appear in the data.
+
+| Measure | DAX (pattern) | What it shows |
+|---|---|---|
+| Dinner MTD | `TOTALMTD([Dinner Reported], DimDate[Date])` | Month-to-date dinner earnings: $73 (Nov 6) → $120 (Nov 9) → $196 (Nov 18) → $303 (Nov 21) |
+| Dinner Last 7 Days | `CALCULATE([Dinner Reported], DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -7, DAY))` | Rolling 7-day dinner earnings: $73 → $120 → $76 → $183 |
+
+**What the measures say:** dinner earnings were back-loaded in November — $196 of the $303 total arrived in the last two reported dinners (Nov 18 and 21), and the best 7-day window ($183) is the one ending Nov 21. The MTD answers "how much dinner money this month?" and the 7-day window answers "how is this week going?" — the same two questions behind the daily delivery targets.
+
 ### SQL to practice
 ```sql
 -- Dinner variance by date
